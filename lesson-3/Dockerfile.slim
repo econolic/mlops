@@ -1,0 +1,12 @@
+FROM python:3.13-slim AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir --no-compile --target=/deps -r requirements.txt
+
+FROM python:3.13-slim AS runtime
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/deps
+COPY --from=builder /deps /deps
+COPY app/inference.py app/
+COPY model/model.pt model/
+ENTRYPOINT ["python", "app/inference.py"]

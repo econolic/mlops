@@ -1,0 +1,15 @@
+# Include only the files needed for inference.
+**
+!requirements.txt
+!app/
+!app/inference.py
+!model/
+!model/model.pt
+.git/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+**/.cache/
+**/*.zip
+**/*.tar*
